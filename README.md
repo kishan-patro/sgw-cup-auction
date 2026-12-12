@@ -81,18 +81,18 @@ For local demo mode, leave both configuration values empty. Anyone using the dem
 
 ## Administrator Sign-In
 
-The current website supports **email sign-in links** through Supabase Auth. Open **Auction control**, enter an authorized administrator email and request a link. After returning to the site, the control panel should show **Signed in as auction admin**. A signed-in user whose email is not in `auction_admins` remains a viewer.
+The website supports **Google sign-in** and **email sign-in links** through Supabase Auth. Open **Auction control** and choose **Sign in with Google**, or enter an authorized administrator email and request a link. After returning to the site, the control panel should show **Signed in as auction admin**. A signed-in user whose email is not in `auction_admins` remains a viewer. Google sign-in is unavailable in local demo mode.
 
 Supabase's built-in email service is intended for testing and currently permits two authentication emails per hour per project. It also restricts recipients to authorized project-team addresses. For production email delivery, configure custom SMTP in Supabase; do not put SMTP credentials in the repository. See [Supabase SMTP documentation](https://supabase.com/docs/guides/auth/auth-smtp).
 
-### Google Sign-In Plan
+### Google Sign-In Setup
 
-Google sign-in is **not implemented in the website yet**. It can replace email links without changing the existing database:
+Google sign-in uses the existing Supabase database and admin allowlist:
 
 1. Configure a Google OAuth consent screen and web application client in Google Cloud. If the app is in testing mode, add administrator Google accounts as test users.
 2. Add `https://sgw-cup-auction.vercel.app` as an authorized JavaScript origin and use the callback URL shown in Supabase's Google provider settings as the authorized redirect URI.
 3. Enable Google under Supabase Authentication providers and enter the Google client ID and secret directly in Supabase. Never commit the secret.
-4. Keep each administrator's verified email in `auction_admins`, add a Google sign-in button to the website, and test authorization and RLS before relying on it.
+4. Keep each administrator's verified email in `auction_admins`, then test Google sign-in, authorization and RLS before relying on it.
 
 See [Supabase Google sign-in documentation](https://supabase.com/docs/guides/auth/social-login/auth-google).
 
