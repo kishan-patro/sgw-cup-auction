@@ -11,6 +11,6 @@
  */
 
 window.SGW_CONFIG = {
-  supabaseUrl: "https://yyzpanxsgtlfvssfhlgk.supabase.co/rest/v1/",
+  supabaseUrl: "https://yyzpanxsgtlfvssfhlgk.supabase.co",
   supabaseAnonKey: "sb_publishable_lHVHbGd3aekX0k96nk8rrw_UayDYaca"
 };
