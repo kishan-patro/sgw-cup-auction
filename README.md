@@ -18,7 +18,7 @@ A mobile-friendly cricket player auction dashboard for the SGW Cup. Viewers can 
 
 ## Features
 
-- Live auction spotlight, player pool, team squads, purse comparison and activity history.
+- Live auction spotlight, shared sold/unsold announcements, player pool, team squads, purse comparison and activity history.
 - Sold and unsold actions, bid validation, undo for the current browser session, and auction reset.
 - JSON backup export, local-demo backup import, and printable squad cards.
 - Supabase Realtime updates plus polling every 12 seconds. The live connection count represents browser sessions, not unique visitors.
@@ -31,6 +31,7 @@ A mobile-friendly cricket player auction dashboard for the SGW Cup. Viewers can 
 - Each team starts with 200 points; its captain costs 5 points, leaving 195 points for the auction.
 - Bids must be whole numbers from 5 to 155 points.
 - Teams can have at most nine auction players and must reserve at least 5 points for each remaining slot.
+- A team's maximum bid is its remaining purse minus 5 points for each slot left after the current purchase, capped at 155 points. For example, with nine open slots, 40 points must be reserved for the other eight players.
 
 | Team | Captain |
 | --- | --- |
