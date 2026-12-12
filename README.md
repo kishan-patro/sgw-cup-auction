@@ -1,1 +1,1 @@
-# sgw-cup-auction
+docs: add SGW Cup project documentation and deployment guide
