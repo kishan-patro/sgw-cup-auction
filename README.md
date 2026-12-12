@@ -4,12 +4,24 @@ A mobile-friendly cricket player auction dashboard for the SGW Cup. Viewers can 
 
 **Website:** [sgw-cup-auction.vercel.app](https://sgw-cup-auction.vercel.app/)
 
+## Tech Stack
+
+| Area | Technology |
+| --- | --- |
+| Frontend | HTML, CSS and vanilla JavaScript; no frontend framework or build step. |
+| Database | Supabase PostgreSQL with Row Level Security (RLS). |
+| Live updates | Supabase Realtime for auction changes and Presence for connected browser sessions; periodic polling also refreshes auction state. |
+| Authentication | Supabase Auth with Google OAuth and email sign-in links. |
+| Local demo | Browser `localStorage`; data stays on the device. |
+| Hosting and source | Vercel for static hosting and GitHub for source control. |
+| Client library | Supabase JavaScript client v2, loaded from a CDN. |
+
 ## Features
 
 - Live auction spotlight, player pool, team squads, purse comparison and activity history.
 - Sold and unsold actions, bid validation, undo for the current browser session, and auction reset.
 - JSON backup export, local-demo backup import, and printable squad cards.
-- Supabase Realtime updates with a 12-second polling fallback. The live connection count represents browser sessions, not unique visitors.
+- Supabase Realtime updates plus polling every 12 seconds. The live connection count represents browser sessions, not unique visitors.
 - Public read access and administrator-only writes when Supabase and its policies are configured correctly.
 - Local demo mode when Supabase is not configured. Demo changes are stored in the browser and are not shared across devices.
 
@@ -36,6 +48,7 @@ A mobile-friendly cricket player auction dashboard for the SGW Cup. Viewers can 
 | `setup.sql` | Database tables, initial state, RLS policies and Realtime publication. |
 | `ipl-trophy.png` | Header trophy image. |
 | `README.md` | Project setup and operating guide. |
+| `LICENSE` | MIT license for the project's software and documentation. |
 
 The site is static and has no build step. It loads the Supabase JavaScript client from a CDN, so cloud mode requires an internet connection.
 
@@ -118,6 +131,23 @@ For a quick syntax check:
 node --check config.js
 node -e 'const fs=require("fs");for(const m of fs.readFileSync("index.html","utf8").matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi))if(m[1])new Function(m[1]);console.log("Inline scripts valid")'
 ```
+
+## Contributing
+
+Contributions are welcome through GitHub issues and pull requests.
+
+1. Fork the [repository](https://github.com/kishan-patro/sgw-cup-auction) and clone your fork.
+2. Create a branch for your change, then make and test the update locally.
+3. Push your branch to your fork and open a pull request against `main` in the original repository.
+4. Describe the change and how you tested it. For interface changes, include screenshots when useful.
+
+Never include secret keys, passwords, OAuth credentials or production auction data in an issue, pull request or commit. Keep changes focused and preserve the auction rules and security policies.
+
+## License
+
+The project's software and documentation are licensed under the [MIT License](LICENSE).
+
+The supplied `ipl-trophy.png` image is excluded from the MIT License and may be subject to separate copyright and trademark rights. Obtain the necessary permission before reusing it.
 
 ## Security and Limitations
 
